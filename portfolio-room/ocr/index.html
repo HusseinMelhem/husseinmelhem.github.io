@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hussein Melhem · OCR Demo</title>
+  <link rel="stylesheet" href="./demo.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <main>
+<section class="studio" id="ocr" aria-labelledby="studio-title" data-stage="0">
+        <div class="studio-head">
+          <div><h2 id="studio-title">Document pipeline</h2><p>Interactive simulation</p></div>
+          <button type="button" class="run" id="run">Play pipeline</button>
+        </div>
+        <div class="viewport">
+          <div class="document-wrap" id="document-view">
+            <div class="reticle" aria-hidden="true"></div>
+            <div class="document">
+              <div class="document-top"><span id="doc-title">Research access pass</span><span class="doc-dot" aria-hidden="true"></span></div>
+              <span class="specimen">Fictional specimen</span>
+              <div class="doc-content"><div class="doc-seal" aria-hidden="true"><i></i><i></i><i></i></div><div class="doc-fields">
+                <div><small>Name</small><strong id="spec-name">Sami Noor</strong></div>
+                <div><small id="field-label">Reference</small><strong id="spec-ref">LAB-0427</strong></div>
+              </div></div>
+              <div class="doc-base"><span class="barcode" aria-hidden="true"></span><span id="spec-date">14 JUN 2027</span></div>
+              <div class="scanline" aria-hidden="true"></div>
+            </div>
+            <div class="overlay-status" id="overlay-status" hidden></div>
+          </div>
+          <div class="response" id="response" hidden><div class="response-head"><span>Structured response</span><button type="button" id="copy">Copy JSON</button></div><pre id="payload"></pre></div>
+        </div>
+        <div class="pipeline" role="group" aria-label="Pipeline stages">
+          <button type="button" data-step="0" aria-pressed="true">Input</button>
+          <button type="button" data-step="1" aria-pressed="false">Classify</button>
+          <button type="button" data-step="2" aria-pressed="false">Extract</button>
+          <button type="button" data-step="3" aria-pressed="false">Return JSON</button>
+        </div>
+        <div class="studio-foot">
+          <label for="sample">Sample <select id="sample"><option value="access">Access pass</option><option value="delivery">Delivery slip</option></select></label>
+          <p id="stage-note" role="status">A fictional document enters the pipeline.</p>
+        </div>
+      </section>
+  </main>
+</body>
+</html>
